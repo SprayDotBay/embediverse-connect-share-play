@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,7 +25,7 @@
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 24 90% 50%;  /* Orangey accent */
+    --accent: 24 90% 50%;
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 84% 60%;
@@ -31,7 +33,7 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 24 90% 50%;  /* Orangey ring */
+    --ring: 24 90% 50%;
 
     --radius: 0.5rem;
 
@@ -39,50 +41,51 @@
     --sidebar-foreground: 222 47% 11%;
     --sidebar-primary: 222 47% 11%;
     --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 24 90% 97%;  /* Light orangey sidebar accent */
+    --sidebar-accent: 24 90% 97%;
     --sidebar-accent-foreground: 222 47% 11%;
     --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 24 90% 50%;  /* Orangey sidebar ring */
+    --sidebar-ring: 24 90% 50%;
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
+    /* Gruvbox dark theme */
+    --background: 18 8% 16%; /* #282828 */
+    --foreground: 40 23% 90%; /* #ebdbb2 */
 
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
+    --card: 20 6% 24%; /* #3c3836 */
+    --card-foreground: 40 23% 90%; /* #ebdbb2 */
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 20 6% 24%; /* #3c3836 */
+    --popover-foreground: 40 23% 90%; /* #ebdbb2 */
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 11%;
+    --primary: 22 100% 44%; /* #d65d0e */
+    --primary-foreground: 40 23% 90%; /* #ebdbb2 */
 
-    --secondary: 217 33% 18%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 20 8% 32%; /* #504945 */
+    --secondary-foreground: 40 23% 90%; /* #ebdbb2 */
 
-    --muted: 217 33% 18%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 20 8% 32%; /* #504945 */
+    --muted-foreground: 20 12% 65%; /* #928374 */
 
-    --accent: 24 90% 50%;  /* Orangey accent */
-    --accent-foreground: 210 40% 98%;
+    --accent: 61 52% 36%; /* #98971a */
+    --accent-foreground: 40 23% 90%; /* #ebdbb2 */
 
     --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 40 23% 90%;
 
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 24 70% 50%;  /* Orangey ring */
+    --border: 20 8% 32%; /* #504945 */
+    --input: 20 8% 32%; /* #504945 */
+    --ring: 22 100% 44%; /* #d65d0e */
 
-    /* Developer-friendly dark mode with orangey tones */
-    --sidebar-background: 25 20% 12%;  /* Dark orangey background */
-    --sidebar-foreground: 24 20% 95%;
-    --sidebar-primary: 24 90% 55%;  /* Orangey primary */
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 25 30% 20%;  /* Dark orangey accent */
-    --sidebar-accent-foreground: 24 20% 95%;
-    --sidebar-border: 25 20% 20%;
-    --sidebar-ring: 24 70% 50%;  /* Orangey ring */
+    /* Gruvbox sidebar theme */
+    --sidebar-background: 20 6% 24%; /* #3c3836 */
+    --sidebar-foreground: 40 23% 90%; /* #ebdbb2 */
+    --sidebar-primary: 22 100% 44%; /* #d65d0e */
+    --sidebar-primary-foreground: 40 23% 90%; /* #ebdbb2 */
+    --sidebar-accent: 20 8% 32%; /* #504945 */
+    --sidebar-accent-foreground: 40 23% 90%; /* #ebdbb2 */
+    --sidebar-border: 20 8% 32%; /* #504945 */
+    --sidebar-ring: 22 100% 44%; /* #d65d0e */
   }
 }
 
@@ -92,7 +95,7 @@
   }
 
   body {
-    @apply bg-background text-foreground min-h-screen;
+    @apply bg-background text-foreground min-h-screen font-gruvbox;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
@@ -102,45 +105,67 @@
     @apply bg-circuit-pattern;
   }
   
-  /* Developer-focused utility classes */
+  /* Gruvbox-focused utility classes */
+  .gruvbox-card {
+    @apply bg-gruvbox-bg1 border border-gruvbox-bg2 rounded-lg p-5;
+  }
+  
+  .gruvbox-heading {
+    @apply text-gruvbox-orange font-bold font-gruvbox;
+  }
+  
+  .gruvbox-text {
+    @apply text-gruvbox-fg1 font-gruvbox;
+  }
+  
+  .gruvbox-muted {
+    @apply text-gruvbox-gray font-gruvbox;
+  }
+  
   .code-block {
-    @apply font-mono text-sm bg-muted p-4 rounded-md overflow-x-auto;
+    @apply font-gruvbox text-sm bg-gruvbox-bg1 p-4 rounded-md overflow-x-auto border border-gruvbox-bg2;
   }
   
   .syntax-highlight {
-    @apply bg-accent/10 text-accent px-1 rounded;
+    @apply bg-gruvbox-yellow/10 text-gruvbox-yellow px-1 rounded;
   }
   
   .command-line {
-    @apply font-mono text-sm bg-sidebar p-3 rounded-md border border-sidebar-border;
+    @apply font-gruvbox text-sm bg-gruvbox-bg1 p-3 rounded-md border border-gruvbox-bg2;
   }
 }
 
-/* Code editor specific styles */
+/* Gruvbox code editor styles */
 .code-editor-container {
-  @apply bg-sidebar border border-sidebar-border rounded-lg overflow-hidden;
+  @apply bg-gruvbox-bg1 border border-gruvbox-bg2 rounded-lg overflow-hidden;
 }
 
 .code-editor-line-numbers {
-  @apply bg-sidebar-accent text-sidebar-accent-foreground px-2 py-4 text-right font-mono text-xs select-none;
+  @apply bg-gruvbox-bg2 text-gruvbox-gray px-2 py-4 text-right font-gruvbox text-xs select-none;
 }
 
 .code-editor-content {
-  @apply p-4 font-mono text-sm;
+  @apply p-4 font-gruvbox text-sm text-gruvbox-fg1;
 }
 
-/* Developer-friendly scrollbars */
+/* Gruvbox scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-muted rounded-full;
+  background: #504945; /* gruvbox-bg2 */
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-accent/50 rounded-full hover:bg-accent/70 transition-colors;
+  background: #665c54; /* gruvbox-bg3 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #928374; /* gruvbox-gray */
 }
 
 /* Monaco editor enhancement */
@@ -148,23 +173,29 @@
   @apply animate-cursor-blink;
 }
 
-/* Syntax highlighting for code blocks */
+/* Gruvbox syntax highlighting */
 .syntax-cpp-keyword {
-  @apply text-syntax-keyword;
+  color: #cc241d; /* gruvbox-red */
 }
 
 .syntax-cpp-string {
-  @apply text-syntax-string;
+  color: #98971a; /* gruvbox-green */
 }
 
 .syntax-cpp-comment {
-  @apply text-syntax-comment;
+  color: #928374; /* gruvbox-gray */
 }
 
 .syntax-cpp-function {
-  @apply text-syntax-function;
+  color: #458588; /* gruvbox-blue */
 }
 
 .syntax-cpp-number {
-  @apply text-syntax-number;
+  color: #d79921; /* gruvbox-yellow */
+}
+
+/* Nerd Font icons support */
+.nerd-icon {
+  font-family: 'MesloLGLDZ Nerd Font', 'Nerd Font', monospace;
+  font-feature-settings: "liga" 1;
 }
