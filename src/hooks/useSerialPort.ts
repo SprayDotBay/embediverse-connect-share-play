@@ -27,26 +27,51 @@ export const useSerialPort = () => {
   const [connectionAttempts, setConnectionAttempts] = useState(0);
   const [lastError, setLastError] = useState<string | null>(null);
   
-  // Check if Web Serial API is supported
+  // Check if Web Serial API is supported and allowed
   const isSupported = typeof navigator !== 'undefined' && 'serial' in navigator;
+  const isInSandbox = window.location.hostname.includes('lovableproject.com') || 
+                     window.location.hostname.includes('localhost');
   
-  // Enhanced port scanning with vendor/product ID detection
+  // Enhanced port scanning with better error handling for sandboxed environments
   const scanPorts = useCallback(async () => {
     if (!isSupported) {
-      setLastError("Web Serial API is not supported in this browser");
+      setLastError("Web Serial API is not supported in this browser. Please use Chrome, Edge, or Opera.");
       return false;
+    }
+    
+    if (isInSandbox) {
+      setLastError("Serial port access is restricted in sandbox environments. Please deploy this app or run it locally to connect to ESP32 devices.");
+      
+      // Provide mock data for development purposes
+      const mockPorts: SerialPortInfo[] = [
+        {
+          path: 'COM3 (Mock)',
+          manufacturer: 'Silicon Labs (ESP32 Compatible)',
+          productId: '0xea60',
+          vendorId: '0x10c4'
+        },
+        {
+          path: '/dev/ttyUSB0 (Mock)',
+          manufacturer: 'Espressif Systems (ESP32)',
+          productId: '0x0001',
+          vendorId: '0x303a'
+        }
+      ];
+      
+      setAvailablePorts(mockPorts);
+      return true;
     }
     
     try {
       setIsScanning(true);
+      setLastError(null);
       
       const knownESP32Vendors = [
-        { id: '0x10c4', name: 'Silicon Labs' },  // Common ESP32 USB-UART chip
-        { id: '0x1a86', name: 'QinHeng Electronics' }, // CH340 converter used in many ESP32 boards
-        { id: '0x303a', name: 'Espressif' } // Espressif's own USB VID
+        { id: '0x10c4', name: 'Silicon Labs' },
+        { id: '0x1a86', name: 'QinHeng Electronics' },
+        { id: '0x303a', name: 'Espressif' }
       ];
       
-      // Get existing ports
       const ports = await navigator.serial.getPorts();
       
       const portInfos: SerialPortInfo[] = await Promise.all(
@@ -54,7 +79,6 @@ export const useSerialPort = () => {
           const info = p.getInfo();
           let manufacturer = 'Unknown';
           
-          // Try to identify ESP32 devices by vendor ID
           if (info.usbVendorId) {
             const vendorHex = '0x' + info.usbVendorId.toString(16);
             const knownVendor = knownESP32Vendors.find(v => v.id === vendorHex);
@@ -76,39 +100,46 @@ export const useSerialPort = () => {
       return true;
     } catch (error) {
       console.error('Failed to scan serial ports:', error);
-      setLastError(`Failed to scan ports: ${error instanceof Error ? error.message : String(error)}`);
+      
+      if (error instanceof Error && error.name === 'SecurityError') {
+        setLastError("Serial port access is restricted. Please ensure you're running this app in a compatible environment with proper permissions.");
+      } else {
+        setLastError(`Failed to scan ports: ${error instanceof Error ? error.message : String(error)}`);
+      }
       return false;
     } finally {
       setIsScanning(false);
     }
-  }, [isSupported]);
+  }, [isSupported, isInSandbox]);
   
-  // Enhanced connection with retry mechanism
+  // Enhanced connection with sandbox detection
   const connect = useCallback(async (options: SerialOptions = {}): Promise<boolean> => {
     if (!isSupported) {
-      setLastError("Web Serial API is not supported in this browser");
+      setLastError("Web Serial API is not supported in this browser. Please use Chrome, Edge, or Opera.");
+      return false;
+    }
+    
+    if (isInSandbox) {
+      setLastError("Cannot connect to real devices in sandbox environment. Deploy this app or run locally to connect to your ESP32.");
       return false;
     }
     
     try {
       setConnectionAttempts(prev => prev + 1);
+      setLastError(null);
       
-      // Request user to select a serial port
       const selectedPort = await navigator.serial.requestPort({
         filters: [
-          // Add filters for common ESP32 USB-UART chips
-          { usbVendorId: 0x10C4 }, // Silicon Labs CP210x
-          { usbVendorId: 0x1A86 }, // CH340
-          { usbVendorId: 0x303A }  // Espressif
+          { usbVendorId: 0x10C4 },
+          { usbVendorId: 0x1A86 },
+          { usbVendorId: 0x303A }
         ]
       });
       
-      // Reset the port if it was previously opened
       if (selectedPort.readable || selectedPort.writable) {
         await selectedPort.close();
       }
       
-      // Open the port with specified options
       await selectedPort.open({
         baudRate: options.baudRate || baudRate,
         dataBits: options.dataBits || 8,
@@ -120,7 +151,6 @@ export const useSerialPort = () => {
       
       setPort(selectedPort);
       
-      // Set up reader and writer
       const portReader = selectedPort.readable?.getReader();
       const portWriter = selectedPort.writable?.getWriter();
       
@@ -139,7 +169,7 @@ export const useSerialPort = () => {
       setIsConnected(false);
       return false;
     }
-  }, [baudRate, isSupported]);
+  }, [baudRate, isSupported, isInSandbox]);
   
   // Robust disconnect function
   const disconnect = useCallback(async (): Promise<boolean> => {
@@ -176,19 +206,16 @@ export const useSerialPort = () => {
       const { value, done } = await reader.read();
       
       if (done) {
-        // The stream has been canceled
         setIsConnected(false);
         return null;
       }
       
-      // Convert the Uint8Array to a string
       const decoder = new TextDecoder();
       return decoder.decode(value);
     } catch (error) {
       console.error('Serial read error:', error);
       setLastError(`Read error: ${error instanceof Error ? error.message : String(error)}`);
       
-      // If the port got disconnected, attempt to clean up
       if (port && isConnected) {
         try {
           await disconnect();
@@ -207,17 +234,14 @@ export const useSerialPort = () => {
     
     try {
       const encoder = new TextEncoder();
-      // Ensure we add a newline if not present
       const normalizedData = data.endsWith('\r\n') ? data : data + '\r\n';
       const encoded = encoder.encode(normalizedData);
       
-      // For large data, chunk it to avoid buffer overflows
       const CHUNK_SIZE = 512;
       if (encoded.length > CHUNK_SIZE) {
         for (let i = 0; i < encoded.length; i += CHUNK_SIZE) {
           const chunk = encoded.slice(i, i + CHUNK_SIZE);
           await writer.write(chunk);
-          // Small delay between chunks
           await new Promise(resolve => setTimeout(resolve, 5));
         }
       } else {
@@ -229,7 +253,6 @@ export const useSerialPort = () => {
       console.error('Serial write error:', error);
       setLastError(`Write error: ${error instanceof Error ? error.message : String(error)}`);
       
-      // If the port got disconnected during write, attempt to clean up
       if (error instanceof Error && error.message.includes('disconnected') && isConnected) {
         try {
           await disconnect();
@@ -247,7 +270,6 @@ export const useSerialPort = () => {
     setBaudRate(newBaudRate);
     
     if (isConnected) {
-      // We need to reconnect with the new baud rate
       try {
         await disconnect();
         return await connect({ baudRate: newBaudRate });
@@ -261,13 +283,11 @@ export const useSerialPort = () => {
     return true;
   }, [connect, disconnect, isConnected]);
   
-  // Auto-discovery of ESP32 devices on mount
+  // Auto-discovery with sandbox detection
   useEffect(() => {
-    if (isSupported) {
+    if (isSupported && !isInSandbox) {
       scanPorts().catch(console.error);
       
-      // Fix for addEventListener not existing on NavigatorSerial
-      // Use a manual refresh approach instead of event listeners
       const checkForDeviceChanges = setInterval(() => {
         scanPorts().catch(console.error);
       }, 5000);
@@ -275,8 +295,11 @@ export const useSerialPort = () => {
       return () => {
         clearInterval(checkForDeviceChanges);
       };
+    } else if (isInSandbox) {
+      // Show mock data immediately in sandbox
+      scanPorts().catch(console.error);
     }
-  }, [isSupported, scanPorts]);
+  }, [isSupported, isInSandbox, scanPorts]);
   
   // Clean up on unmount
   useEffect(() => {
@@ -288,7 +311,6 @@ export const useSerialPort = () => {
         writer.releaseLock();
       }
       if (port && port.readable && port.writable) {
-        // Close the port if it's open
         port.close().catch(console.error);
       }
     };
@@ -307,6 +329,7 @@ export const useSerialPort = () => {
     baudRate,
     changeBaudRate,
     connectionAttempts,
-    lastError
+    lastError,
+    isInSandbox
   };
 };
