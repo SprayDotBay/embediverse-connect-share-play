@@ -31,7 +31,9 @@ export const CodeEditorPanel: React.FC = () => {
   
   const [githubDialogOpen, setGithubDialogOpen] = useState(false);
   
-  const { handleImport } = useImportActions({ processImportedFile: processImportedFile || (async () => null) });
+  const { handleImport } = useImportActions({ 
+    processImportedFile: processImportedFile || (async () => null) 
+  });
   
   // Handle downloading the current file
   const handleDownload = () => {
@@ -102,7 +104,6 @@ export const CodeEditorPanel: React.FC = () => {
         getEditorLanguage={(filePath: string) => getEditorLanguage ? getEditorLanguage(filePath) : 'javascript'}
       />
       
-      {/* GitHub import dialog */}
       <GitHubImportDialog 
         open={githubDialogOpen} 
         onOpenChange={setGithubDialogOpen} 

@@ -17,20 +17,19 @@ export const FileExplorerActions: React.FC = () => {
     handleCreateFolder,
     getFileParentPath 
   } = useCodeEditor();
-  const [isCreating, setIsCreating] = useState(false);
 
-  const currentDirectory = activeFile ? getFileParentPath(activeFile) : "src";
+  const currentDirectory = activeFile && getFileParentPath ? getFileParentPath(activeFile) : "src";
 
   const handleNewFile = () => {
     const fileName = window.prompt("Enter file name:", "newFile.cpp");
-    if (fileName) {
+    if (fileName && handleCreateFile) {
       handleCreateFile(currentDirectory, fileName);
     }
   };
 
   const handleNewFolder = () => {
     const folderName = window.prompt("Enter folder name:", "newFolder");
-    if (folderName) {
+    if (folderName && handleCreateFolder) {
       handleCreateFolder(currentDirectory, folderName);
     }
   };
