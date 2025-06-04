@@ -1,18 +1,10 @@
 
 import React from "react";
 import { DeviceCard } from "./DeviceCard";
+import { Device } from "@/hooks/useDeviceData";
 
 interface DeviceListProps {
-  devices: Array<{
-    id: number;
-    name: string;
-    type: string;
-    status: string;
-    lastSeen: string;
-    ipAddress: string;
-    batteryLevel: number;
-    firmwareVersion: string;
-  }>;
+  devices: Device[];
   connected: boolean;
 }
 
