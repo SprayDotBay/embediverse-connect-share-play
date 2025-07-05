@@ -1,6 +1,6 @@
 
 import { toast } from "@/hooks/use-toast";
-import { esp32Template, mqttTemplate, webSocketTemplate, lorawan Template } from "@/utils/codeTemplates";
+import { esp32Template, mqttTemplate, webSocketTemplate, lorawanTemplate } from "@/utils/codeTemplates";
 import { FileItem } from "@/types/fileExplorer";
 
 type UseProjectTemplatesProps = {
