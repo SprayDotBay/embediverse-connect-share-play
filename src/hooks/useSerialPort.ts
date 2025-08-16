@@ -29,8 +29,9 @@ export const useSerialPort = () => {
   
   // Check if Web Serial API is supported and allowed
   const isSupported = typeof navigator !== 'undefined' && 'serial' in navigator;
-  const isInSandbox = window.location.hostname.includes('lovableproject.com') || 
-                     window.location.hostname.includes('localhost');
+  const isInSandbox = window.location.hostname.includes('lovable.app') || 
+                     window.location.hostname.includes('localhost') ||
+                     window.location.hostname.includes('preview');
   
   // Enhanced port scanning with better error handling for sandboxed environments
   const scanPorts = useCallback(async () => {
@@ -296,10 +297,10 @@ export const useSerialPort = () => {
         clearInterval(checkForDeviceChanges);
       };
     } else if (isInSandbox) {
-      // Show mock data immediately in sandbox
-      scanPorts().catch(console.error);
+      // Show mock data immediately in sandbox - but don't repeatedly scan
+      scanPorts();
     }
-  }, [isSupported, isInSandbox, scanPorts]);
+  }, [isSupported, isInSandbox]);
   
   // Clean up on unmount
   useEffect(() => {

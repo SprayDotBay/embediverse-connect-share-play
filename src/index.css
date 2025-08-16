@@ -86,6 +86,13 @@
     --sidebar-accent-foreground: 40 23% 90%; /* #ebdbb2 */
     --sidebar-border: 20 8% 32%; /* #504945 */
     --sidebar-ring: 22 100% 44%; /* #d65d0e */
+
+    /* Chart colors for data visualization */
+    --chart-1: 22 100% 44%; /* gruvbox orange - primary data */
+    --chart-2: 61 52% 36%; /* gruvbox green - secondary data */
+    --chart-3: 182 25% 35%; /* gruvbox aqua - tertiary data */
+    --chart-4: 211 26% 35%; /* gruvbox blue - quaternary data */
+    --chart-5: 330 23% 35%; /* gruvbox purple - additional data */
   }
 }
 

@@ -70,6 +70,27 @@ export const HttpClient: React.FC = () => {
   };
 
   const sendRequest = async () => {
+    if (!url.trim()) {
+      toast({
+        title: "Invalid URL",
+        description: "Please enter a valid URL.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Basic URL validation
+    try {
+      new URL(url);
+    } catch {
+      toast({
+        title: "Invalid URL",
+        description: "Please enter a valid URL with protocol (http:// or https://).",
+        variant: "destructive"
+      });
+      return;
+    }
+
     const startTime = Date.now();
     
     try {

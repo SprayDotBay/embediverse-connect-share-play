@@ -69,6 +69,16 @@ export const MqttClient: React.FC = () => {
         description: "Connection to MQTT broker closed."
       });
     } else {
+      // Validate broker URL
+      if (!brokerUrl.trim()) {
+        toast({
+          title: "Invalid Broker URL",
+          description: "Please enter a valid MQTT broker URL.",
+          variant: "destructive"
+        });
+        return;
+      }
+      
       setIsConnected(true);
       toast({
         title: "MQTT Connected",

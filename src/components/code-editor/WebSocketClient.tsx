@@ -37,6 +37,16 @@ export const WebSocketClient: React.FC = () => {
         description: "Connection closed."
       });
     } else {
+      // Validate WebSocket URL
+      if (!url.trim()) {
+        toast({
+          title: "Invalid URL",
+          description: "Please enter a valid WebSocket URL.",
+          variant: "destructive"
+        });
+        return;
+      }
+      
       try {
         // Mock connection for demo
         setIsConnected(true);

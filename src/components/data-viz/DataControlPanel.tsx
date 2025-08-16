@@ -49,7 +49,7 @@ export const DataControlPanel: React.FC<DataControlPanelProps> = ({
               <Button
                 size="sm"
                 onClick={onPlayPause}
-                className={isPlaying ? "bg-orange-warning hover:bg-orange-warning/80" : "bg-green-success hover:bg-green-success/80"}
+                variant={isPlaying ? "destructive" : "default"}
               >
                 {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </Button>
