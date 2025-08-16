@@ -5,11 +5,13 @@ export interface Device {
   id: number;
   name: string;
   type: string;
-  status: string;
+  status: 'connected' | 'available' | 'disconnected' | 'error';
   lastSeen: string;
   ipAddress: string;
   batteryLevel: number;
   firmwareVersion: string;
+  mac?: string;
+  port?: string;
 }
 
 export const useDeviceData = () => {
@@ -53,11 +55,30 @@ export const useDeviceData = () => {
 
   const handleAddDevice = () => {
     console.log("Add device clicked");
+    // Could integrate with BLE or serial device discovery
   };
 
   const handleSearch = (term: string) => {
     setSearchTerm(term);
-    console.log("Searching for:", term);
+  };
+
+  const filterDevices = (devices: Device[]) => {
+    if (!searchTerm) return devices;
+    return devices.filter(device => 
+      device.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      device.type.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      device.ipAddress.includes(searchTerm)
+    );
+  };
+
+  const getDeviceStatusColor = (status: Device['status']) => {
+    switch (status) {
+      case 'connected': return 'success';
+      case 'available': return 'default';
+      case 'disconnected': return 'secondary';
+      case 'error': return 'destructive';
+      default: return 'secondary';
+    }
   };
 
   return {
@@ -65,6 +86,8 @@ export const useDeviceData = () => {
     availableDevices,
     searchTerm,
     handleAddDevice,
-    handleSearch
+    handleSearch,
+    filterDevices,
+    getDeviceStatusColor
   };
 };
