@@ -1,6 +1,7 @@
 
 import { toast } from "@/hooks/use-toast";
 import { esp32Template, mqttTemplate, webSocketTemplate, lorawanTemplate } from "@/utils/codeTemplates";
+import { esp32S3Template, esp32C6Template, esp32H2Template, aiVisionTemplate, edgeAiTemplate } from "@/utils/modernEsp32Templates";
 import { FileItem } from "@/types/fileExplorer";
 
 type UseProjectTemplatesProps = {
@@ -349,10 +350,242 @@ Uses Cayenne LPP format for easy integration with IoT platforms.
     });
   };
 
+  // Create ESP32-S3 AI Vision project
+  const handleCreateEsp32S3Project = () => {
+    if (setFileContents) {
+      setFileContents(prev => ({
+        ...prev,
+        "src/esp32_s3_vision.ino": esp32S3Template,
+        "README.md": `# ESP32-S3 AI Vision Project
+
+Modern ESP32-S3 project with camera and AI capabilities.
+
+## Features
+- USB-OTG support with HID keyboard
+- Camera streaming and capture
+- Advanced GPIO control
+- WiFi connectivity
+- Web interface
+
+## Hardware Requirements
+- ESP32-S3 development board
+- Camera module (OV2640 or similar)
+- USB cable
+
+## Setup
+1. Connect camera module to ESP32-S3
+2. Update WiFi credentials
+3. Upload to ESP32-S3
+4. Access web interface at device IP
+`
+      }));
+    }
+    
+    if (handleFileSelect) {
+      const s3File = {
+        name: "esp32_s3_vision.ino",
+        type: "file" as const,
+        path: "src/esp32_s3_vision.ino",
+      };
+      handleFileSelect(s3File);
+    }
+    
+    toast({
+      title: "ESP32-S3 Project Created",
+      description: "Advanced ESP32-S3 project with AI vision capabilities created.",
+    });
+  };
+
+  // Create ESP32-C6 Matter/Thread project
+  const handleCreateEsp32C6Project = () => {
+    if (setFileContents) {
+      setFileContents(prev => ({
+        ...prev,
+        "src/esp32_c6_matter.ino": esp32C6Template,
+        "README.md": `# ESP32-C6 Matter/Thread Device
+
+Next-generation IoT device with Matter and Thread support.
+
+## Features
+- WiFi 6 connectivity
+- Matter device support
+- Thread network capability
+- RISC-V architecture
+- Smart home integration
+
+## Setup
+1. Configure WiFi credentials
+2. Set up Matter commissioning
+3. Join Thread network
+4. Commission with Matter controller
+`
+      }));
+    }
+    
+    if (handleFileSelect) {
+      const c6File = {
+        name: "esp32_c6_matter.ino",
+        type: "file" as const,
+        path: "src/esp32_c6_matter.ino",
+      };
+      handleFileSelect(c6File);
+    }
+    
+    toast({
+      title: "ESP32-C6 Project Created",
+      description: "Modern Matter/Thread project for ESP32-C6 created.",
+    });
+  };
+
+  // Create ESP32-H2 Zigbee project
+  const handleCreateEsp32H2Project = () => {
+    if (setFileContents) {
+      setFileContents(prev => ({
+        ...prev,
+        "src/esp32_h2_zigbee.ino": esp32H2Template,
+        "README.md": `# ESP32-H2 Zigbee 3.0 Hub
+
+Professional Zigbee sensor with Thread border router capability.
+
+## Features
+- Zigbee 3.0 end device
+- Thread border router
+- IEEE 802.15.4 radio
+- Low power operation
+- RISC-V architecture
+
+## Setup
+1. Configure Zigbee network credentials
+2. Set up Thread border router
+3. Join Zigbee network
+4. Configure sensor reporting
+`
+      }));
+    }
+    
+    if (handleFileSelect) {
+      const h2File = {
+        name: "esp32_h2_zigbee.ino",
+        type: "file" as const,
+        path: "src/esp32_h2_zigbee.ino",
+      };
+      handleFileSelect(h2File);
+    }
+    
+    toast({
+      title: "ESP32-H2 Project Created",
+      description: "Professional Zigbee/Thread project for ESP32-H2 created.",
+    });
+  };
+
+  // Create AI Vision Processing project
+  const handleCreateAiVisionProject = () => {
+    if (setFileContents) {
+      setFileContents(prev => ({
+        ...prev,
+        "src/ai_vision.ino": aiVisionTemplate,
+        "README.md": `# ESP32-S3 AI Vision Processing
+
+TensorFlow Lite Micro integration for real-time AI inference.
+
+## Features
+- TensorFlow Lite Micro
+- Camera image processing
+- Real-time AI inference
+- Object detection/classification
+- Model optimization
+
+## Requirements
+- ESP32-S3 with PSRAM
+- Camera module
+- Pre-trained TensorFlow Lite model
+- TensorFlow Lite Micro library
+
+## Setup
+1. Install TensorFlow Lite Micro library
+2. Convert your model to TensorFlow Lite format
+3. Update model data in code
+4. Configure camera settings
+5. Upload and test
+`
+      }));
+    }
+    
+    if (handleFileSelect) {
+      const aiFile = {
+        name: "ai_vision.ino",
+        type: "file" as const,
+        path: "src/ai_vision.ino",
+      };
+      handleFileSelect(aiFile);
+    }
+    
+    toast({
+      title: "AI Vision Project Created",
+      description: "Advanced AI vision processing project with TensorFlow Lite created.",
+    });
+  };
+
+  // Create Edge AI Processing project
+  const handleCreateEdgeAiProject = () => {
+    if (setFileContents) {
+      setFileContents(prev => ({
+        ...prev,
+        "src/edge_ai.ino": edgeAiTemplate,
+        "README.md": `# ESP32 Edge AI Processing
+
+Neural network inference with ESP-DSP acceleration.
+
+## Features
+- Custom neural network implementation
+- ESP-DSP optimization
+- Multi-sensor data fusion
+- Real-time inference
+- WebSocket monitoring
+
+## Libraries Required
+- ESP-DSP
+- ESP-NN
+- WebSocketsServer
+- ArduinoJson
+
+## Setup
+1. Install required libraries
+2. Configure sensor inputs
+3. Train and optimize neural network
+4. Update network weights in code
+5. Test and deploy
+`
+      }));
+    }
+    
+    if (handleFileSelect) {
+      const edgeAiFile = {
+        name: "edge_ai.ino",
+        type: "file" as const,
+        path: "src/edge_ai.ino",
+      };
+      handleFileSelect(edgeAiFile);
+    }
+    
+    toast({
+      title: "Edge AI Project Created",
+      description: "Advanced edge AI processing project with neural networks created.",
+    });
+  };
+
   return {
+    // Original templates
     handleCreateEsp32Project,
     handleCreateMqttProject,
     handleCreateWebSocketProject,
-    handleCreateLoRaWanProject
+    handleCreateLoRaWanProject,
+    
+    // Modern ESP32 templates - Project Gandalf
+    handleCreateEsp32S3Project,
+    handleCreateEsp32C6Project,
+    handleCreateEsp32H2Project,
+    handleCreateAiVisionProject,
+    handleCreateEdgeAiProject
   };
 };

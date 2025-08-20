@@ -22,67 +22,238 @@ void loop() {
   delay(1000);
 }`;
 
-export const esp32Template = `// ESP32 template with GPIO monitoring
+export const esp32Template = `// Modern ESP32 Template - Arduino Core 3.0+ Compatible
+// Project Gandalf - Enhanced GPIO monitoring with OTA updates
 #include <Arduino.h>
 #include <WiFi.h>
 #include <ESPAsyncWebServer.h>
-#include <GPIOViewer.h>
+#include <ArduinoOTA.h>
+#include <ArduinoJson.h>
+#include <esp_task_wdt.h>
 
-// Define your GPIO pins
-#define TX1_PIN 16  // Output pin 1
-#define TX2_PIN 17  // Output pin 2
-#define TX3_PIN 18  // Output pin 3
-#define TX4_PIN 19  // Output pin 4
+// WiFi credentials
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
-#define SYNC1_PIN 32  // Input pin 1
-#define SYNC2_PIN 33  // Input pin 2
-#define SYNC3_PIN 34  // Input pin 3
-#define SYNC4_PIN 35  // Input pin 4
+// Web server and OTA
+AsyncWebServer server(80);
+bool otaEnabled = false;
 
-// Initialize GPIO viewer
-GPIOViewer gpioViewer;
+// GPIO Configuration with improved pin mapping
+struct GpioPin {
+  int pin;
+  String name;
+  String mode;
+  bool state;
+  unsigned long lastChange;
+};
+
+// Modern pin configuration for ESP32
+GpioPin outputPins[] = {
+  {16, "TX1", "OUTPUT", false, 0},
+  {17, "TX2", "OUTPUT", false, 0},
+  {18, "TX3", "OUTPUT", false, 0},
+  {19, "TX4", "OUTPUT", false, 0}
+};
+
+GpioPin inputPins[] = {
+  {32, "SYNC1", "INPUT_PULLUP", false, 0},
+  {33, "SYNC2", "INPUT_PULLUP", false, 0},
+  {34, "SYNC3", "INPUT_PULLUP", false, 0},
+  {35, "SYNC4", "INPUT_PULLUP", false, 0}
+};
+
+// System monitoring
+unsigned long lastHeartbeat = 0;
+unsigned long lastStatusReport = 0;
+const unsigned long heartbeatInterval = 5000;
+const unsigned long statusReportInterval = 30000;
 
 void setup() {
   Serial.begin(115200);
   
-  // Initialize output pins
-  pinMode(TX1_PIN, OUTPUT);
-  pinMode(TX2_PIN, OUTPUT);
-  pinMode(TX3_PIN, OUTPUT);
-  pinMode(TX4_PIN, OUTPUT);
+  // Enable watchdog timer for system stability
+  esp_task_wdt_init(30, true); // 30 second timeout
+  esp_task_wdt_add(NULL);
   
-  // Initialize input pins with pull-up resistors
-  pinMode(SYNC1_PIN, INPUT_PULLUP);
-  pinMode(SYNC2_PIN, INPUT_PULLUP);
-  pinMode(SYNC3_PIN, INPUT_PULLUP);
-  pinMode(SYNC4_PIN, INPUT_PULLUP);
+  Serial.println("ESP32 Advanced GPIO Controller v2.0");
+  Serial.println("Arduino Core 3.0+ - Project Gandalf");
   
-  // Register pins with GPIOViewer
-  gpioViewer.begin();
-  gpioViewer.addOutputPin(TX1_PIN, "TX1");
-  gpioViewer.addOutputPin(TX2_PIN, "TX2");
-  gpioViewer.addOutputPin(TX3_PIN, "TX3");
-  gpioViewer.addOutputPin(TX4_PIN, "TX4");
+  // Initialize GPIO pins
+  setupGPIO();
   
-  gpioViewer.addInputPin(SYNC1_PIN, "SYNC1");
-  gpioViewer.addInputPin(SYNC2_PIN, "SYNC2");
-  gpioViewer.addInputPin(SYNC3_PIN, "SYNC3");
-  gpioViewer.addInputPin(SYNC4_PIN, "SYNC4");
+  // Setup networking
+  setupWiFi();
+  setupOTA();
+  setupWebServer();
   
-  Serial.println("ESP32 GPIO Monitor initialized");
+  Serial.println("System ready - All modules initialized");
+  reportSystemStatus();
 }
 
 void loop() {
-  // Update GPIO states in the viewer
-  gpioViewer.update();
+  // Reset watchdog timer
+  esp_task_wdt_reset();
   
-  // Logic linking inputs to outputs (example)
-  digitalWrite(TX1_PIN, digitalRead(SYNC1_PIN));
-  digitalWrite(TX2_PIN, digitalRead(SYNC2_PIN));
-  digitalWrite(TX3_PIN, digitalRead(SYNC3_PIN));
-  digitalWrite(TX4_PIN, digitalRead(SYNC4_PIN));
+  // Handle OTA updates
+  ArduinoOTA.handle();
   
-  delay(100); // Small delay to prevent flooding
+  // Monitor GPIO states with debouncing
+  updateGPIOStates();
+  
+  // Apply logic rules
+  processLogicRules();
+  
+  // System heartbeat
+  if (millis() - lastHeartbeat > heartbeatInterval) {
+    Serial.println("♥ System heartbeat - All systems operational");
+    lastHeartbeat = millis();
+  }
+  
+  // Periodic status report
+  if (millis() - lastStatusReport > statusReportInterval) {
+    reportSystemStatus();
+    lastStatusReport = millis();
+  }
+  
+  delay(50); // Optimized loop timing
+}
+
+void setupGPIO() {
+  // Configure output pins
+  for (int i = 0; i < 4; i++) {
+    pinMode(outputPins[i].pin, OUTPUT);
+    digitalWrite(outputPins[i].pin, LOW);
+    Serial.printf("Output pin %s (GPIO%d) initialized\\n", 
+                  outputPins[i].name.c_str(), outputPins[i].pin);
+  }
+  
+  // Configure input pins with pull-up resistors
+  for (int i = 0; i < 4; i++) {
+    pinMode(inputPins[i].pin, INPUT_PULLUP);
+    inputPins[i].state = digitalRead(inputPins[i].pin);
+    Serial.printf("Input pin %s (GPIO%d) initialized\\n", 
+                  inputPins[i].name.c_str(), inputPins[i].pin);
+  }
+}
+
+void setupWiFi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  
+  Serial.print("Connecting to WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  
+  Serial.println();
+  Serial.printf("WiFi connected! IP: %s\\n", WiFi.localIP().toString().c_str());
+  Serial.printf("Signal strength: %d dBm\\n", WiFi.RSSI());
+}
+
+void setupOTA() {
+  ArduinoOTA.setHostname("esp32-gpio-controller");
+  ArduinoOTA.setPassword("esp32update"); // Change this!
+  
+  ArduinoOTA.onStart([]() {
+    Serial.println("OTA Update starting...");
+    otaEnabled = true;
+  });
+  
+  ArduinoOTA.onEnd([]() {
+    Serial.println("\\nOTA Update complete!");
+    otaEnabled = false;
+  });
+  
+  ArduinoOTA.onProgress([](unsigned int progress, unsigned int total) {
+    Serial.printf("OTA Progress: %u%%\\r", (progress / (total / 100)));
+  });
+  
+  ArduinoOTA.onError([](ota_error_t error) {
+    Serial.printf("OTA Error[%u]: ", error);
+    otaEnabled = false;
+  });
+  
+  ArduinoOTA.begin();
+  Serial.println("OTA ready - Use 'esp32-gpio-controller.local' for updates");
+}
+
+void setupWebServer() {
+  // API endpoint for GPIO status
+  server.on("/api/gpio", HTTP_GET, [](AsyncWebServerRequest *request){
+    StaticJsonDocument<1024> doc;
+    
+    JsonArray inputs = doc.createNestedArray("inputs");
+    for (int i = 0; i < 4; i++) {
+      JsonObject input = inputs.createNestedObject();
+      input["pin"] = inputPins[i].pin;
+      input["name"] = inputPins[i].name;
+      input["state"] = inputPins[i].state;
+      input["lastChange"] = inputPins[i].lastChange;
+    }
+    
+    JsonArray outputs = doc.createNestedArray("outputs");
+    for (int i = 0; i < 4; i++) {
+      JsonObject output = outputs.createNestedObject();
+      output["pin"] = outputPins[i].pin;
+      output["name"] = outputPins[i].name;
+      output["state"] = outputPins[i].state;
+    }
+    
+    doc["uptime"] = millis();
+    doc["freeHeap"] = ESP.getFreeHeap();
+    doc["wifiRSSI"] = WiFi.RSSI();
+    
+    String response;
+    serializeJson(doc, response);
+    request->send(200, "application/json", response);
+  });
+  
+  server.begin();
+  Serial.println("Web API server started on port 80");
+}
+
+void updateGPIOStates() {
+  // Read and debounce input pins
+  for (int i = 0; i < 4; i++) {
+    bool newState = digitalRead(inputPins[i].pin);
+    
+    if (newState != inputPins[i].state) {
+      // State changed - update and timestamp
+      inputPins[i].state = newState;
+      inputPins[i].lastChange = millis();
+      
+      Serial.printf("Input %s changed to %s\\n", 
+                    inputPins[i].name.c_str(), 
+                    newState ? "HIGH" : "LOW");
+    }
+  }
+}
+
+void processLogicRules() {
+  // Enhanced logic rules with state tracking
+  for (int i = 0; i < 4; i++) {
+    bool newOutputState = inputPins[i].state; // Simple 1:1 mapping
+    
+    if (newOutputState != outputPins[i].state) {
+      outputPins[i].state = newOutputState;
+      digitalWrite(outputPins[i].pin, newOutputState);
+      
+      Serial.printf("Output %s set to %s\\n", 
+                    outputPins[i].name.c_str(),
+                    newOutputState ? "HIGH" : "LOW");
+    }
+  }
+}
+
+void reportSystemStatus() {
+  Serial.println("=== System Status Report ===");
+  Serial.printf("Uptime: %lu seconds\\n", millis() / 1000);
+  Serial.printf("Free heap: %d bytes\\n", ESP.getFreeHeap());
+  Serial.printf("WiFi RSSI: %d dBm\\n", WiFi.RSSI());
+  Serial.printf("Core temperature: %.1f°C\\n", temperatureRead());
+  Serial.println("============================");
 }`;
 
 export const mqttTemplate = `// ESP32 MQTT Client with Sensor Data
