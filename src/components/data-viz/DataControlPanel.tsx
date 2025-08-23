@@ -14,8 +14,8 @@ interface DataControlPanelProps {
   deviceConnected: boolean;
   updateInterval: number;
   onUpdateIntervalChange: (interval: number) => void;
-  viewMode: "cards" | "charts" | "hybrid";
-  onViewModeChange: (mode: "cards" | "charts" | "hybrid") => void;
+  viewMode: "cards" | "charts" | "hybrid" | "realtime";
+  onViewModeChange: (mode: "cards" | "charts" | "hybrid" | "realtime") => void;
 }
 
 export const DataControlPanel: React.FC<DataControlPanelProps> = ({
@@ -84,6 +84,7 @@ export const DataControlPanel: React.FC<DataControlPanelProps> = ({
                 <SelectItem value="cards">Cards Only</SelectItem>
                 <SelectItem value="charts">Charts Only</SelectItem>
                 <SelectItem value="hybrid">Cards + Charts</SelectItem>
+                <SelectItem value="realtime">Real-time Control</SelectItem>
               </SelectContent>
             </Select>
           </div>

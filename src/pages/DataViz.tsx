@@ -6,7 +6,9 @@ import { EnhancedSensorCard } from "@/components/data-viz/EnhancedSensorCard";
 import { DataControlPanel } from "@/components/data-viz/DataControlPanel";
 import { ChartsTabs } from "@/components/data-viz/ChartsTabs";
 import { RawDataStream } from "@/components/data-viz/RawDataStream";
+import { RealTimeDataVisualizer } from "@/components/device-control/RealTimeDataVisualizer";
 import { useSerialPort } from "@/hooks/useSerialPort";
+import { useDeviceContext } from "@/contexts/DeviceContext";
 import { 
   generateTimeSeriesData,
   sensorStatusData
@@ -16,8 +18,9 @@ const DataViz = () => {
   const [timeSeriesData, setTimeSeriesData] = useState(generateTimeSeriesData(30));
   const [isPlaying, setIsPlaying] = useState(true);
   const [updateInterval, setUpdateInterval] = useState(5000);
-  const [viewMode, setViewMode] = useState<"cards" | "charts" | "hybrid">("hybrid");
+  const [viewMode, setViewMode] = useState<"cards" | "charts" | "hybrid" | "realtime">("hybrid");
   const serialPort = useSerialPort();
+  const { devices, activeDevice } = useDeviceContext();
 
   // Enhanced sensor data with priority and trends
   const [enhancedSensorData] = useState([
@@ -86,7 +89,7 @@ const DataViz = () => {
         onPlayPause={handlePlayPause}
         onRefresh={handleRefresh}
         onExport={handleExport}
-        deviceConnected={serialPort.isConnected}
+        deviceConnected={serialPort.isConnected || devices.length > 0}
         updateInterval={updateInterval}
         onUpdateIntervalChange={setUpdateInterval}
         viewMode={viewMode}
@@ -116,6 +119,22 @@ const DataViz = () => {
 
       {(viewMode === "charts" || viewMode === "hybrid") && (
         <ChartsTabs timeSeriesData={timeSeriesData} />
+      )}
+
+      {viewMode === "realtime" && activeDevice && (
+        <RealTimeDataVisualizer 
+          device={{
+            id: activeDevice.id,
+            name: activeDevice.name,
+            connectionType: activeDevice.type === 'ble' ? 'bluetooth' : activeDevice.type === 'serial' ? 'serial' : 'wifi',
+            capabilities: ['gpio', 'sensors', 'actuators'],
+            sensors: [],
+            actuators: [],
+            health: { 
+              temperature: 25
+            }
+          }}
+        />
       )}
 
       <RawDataStream data={timeSeriesData} />
