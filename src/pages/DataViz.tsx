@@ -126,12 +126,20 @@ const DataViz = () => {
           device={{
             id: activeDevice.id,
             name: activeDevice.name,
+            type: 'esp32' as const,
+            status: 'connected' as const,
             connectionType: activeDevice.type === 'ble' ? 'bluetooth' : activeDevice.type === 'serial' ? 'serial' : 'wifi',
+            lastSeen: new Date(),
             capabilities: ['gpio', 'sensors', 'actuators'],
             sensors: [],
             actuators: [],
             health: { 
-              temperature: 25
+              temperature: 25,
+              cpuUsage: 15,
+              memoryUsage: 45,
+              uptime: 3600,
+              freeHeap: 150000,
+              alerts: []
             }
           }}
         />

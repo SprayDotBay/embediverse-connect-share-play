@@ -5,7 +5,8 @@ import { CodeEditorHeader } from "@/components/code-editor/CodeEditorHeader";
 import { FileExplorer } from "@/components/code-editor/file-explorer/FileExplorer";
 import { CodeEditorPanel } from "@/components/code-editor/CodeEditorPanel";
 import { DeviceControlPanel } from "@/components/code-editor/DeviceControlPanel";
-import { PlatformIOPanel } from "@/components/code-editor/PlatformIOPanel";
+import { HardwareSimulator } from "@/components/code-editor/HardwareSimulator";
+import { AnalyticsDashboard } from "@/components/code-editor/AnalyticsDashboard";
 import { AdvancedDebuggingPanel } from "@/components/code-editor/AdvancedDebuggingPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCodeEditor } from "@/contexts/CodeEditorContext";
@@ -30,10 +31,9 @@ const CodeEditorContent: React.FC = () => {
           {/* Right Panel with Tabs */}
           <div className="col-span-2">
             <Tabs defaultValue="device" className="h-full">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="device">Device</TabsTrigger>
                 <TabsTrigger value="debug">Debug</TabsTrigger>
-                <TabsTrigger value="platformio">PlatformIO</TabsTrigger>
               </TabsList>
               
               <TabsContent value="device" className="h-[calc(100%-2.5rem)]">
@@ -42,10 +42,6 @@ const CodeEditorContent: React.FC = () => {
               
               <TabsContent value="debug" className="h-[calc(100%-2.5rem)]">
                 <AdvancedDebuggingPanel />
-              </TabsContent>
-              
-              <TabsContent value="platformio" className="h-[calc(100%-2.5rem)]">
-                <PlatformIOPanel />
               </TabsContent>
             </Tabs>
           </div>
