@@ -9,49 +9,42 @@ export const QuickConnect: React.FC = () => {
   const [serverAddress, setServerAddress] = useState("");
 
   return (
-    <Card className="gruvbox-card">
-      <CardHeader className="border-b border-gruvbox-bg2">
-        <CardTitle className="gruvbox-heading flex items-center text-xl">
-          <span className="nerd-icon mr-3"></span>
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center text-xl">
           Quick Connect to Code
         </CardTitle>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
         <div className="space-y-3">
           <div>
-            <label className="gruvbox-text text-sm mb-2 block">
-              <span className="nerd-icon mr-2"></span>
+            <label className="text-sm mb-2 block">
               Git Repository URL
             </label>
             <Input 
               value={gitUrl}
               onChange={(e) => setGitUrl(e.target.value)}
               placeholder="https://github.com/user/repo.git"
-              className="bg-gruvbox-bg0 border-gruvbox-bg2 text-gruvbox-fg1 focus:border-gruvbox-blue font-gruvbox"
             />
           </div>
           
           <div>
-            <label className="gruvbox-text text-sm mb-2 block">
-              <span className="nerd-icon mr-2"></span>
+            <label className="text-sm mb-2 block">
               Server Address
             </label>
             <Input 
               value={serverAddress}
               onChange={(e) => setServerAddress(e.target.value)}
               placeholder="192.168.1.100:8080"
-              className="bg-gruvbox-bg0 border-gruvbox-bg2 text-gruvbox-fg1 focus:border-gruvbox-blue font-gruvbox"
             />
           </div>
         </div>
         
         <div className="flex gap-3 pt-2">
-          <Button className="bg-gruvbox-blue hover:bg-gruvbox-blue/80 text-gruvbox-fg0 font-gruvbox flex-1">
-            <span className="nerd-icon mr-2"></span>
+          <Button variant="default" className="flex-1">
             Connect Git
           </Button>
-          <Button className="bg-gruvbox-aqua hover:bg-gruvbox-aqua/80 text-gruvbox-bg0 font-gruvbox flex-1">
-            <span className="nerd-icon mr-2"></span>
+          <Button variant="secondary" className="flex-1">
             Connect Server
           </Button>
         </div>

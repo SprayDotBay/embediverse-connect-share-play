@@ -5,23 +5,20 @@ import { Button } from "@/components/ui/button";
 
 export const WelcomeSection: React.FC = () => {
   return (
-    <Card className="gruvbox-card mb-8">
+    <Card className="mb-8">
       <CardHeader className="text-center py-8">
-        <h1 className="text-4xl gruvbox-heading mb-3">
-          <span className="nerd-icon mr-3"></span>
+        <h1 className="text-4xl font-bold mb-3">
           Welcome back! Ready to code?
         </h1>
-        <p className="text-lg gruvbox-text">
+        <p className="text-lg text-muted-foreground">
           Let's make something great tonight. Start a new project or resume where you left off.
         </p>
       </CardHeader>
       <CardContent className="flex justify-center gap-4 pb-8">
-        <Button className="bg-gruvbox-green hover:bg-gruvbox-green/80 text-gruvbox-bg0 font-gruvbox">
-          <span className="nerd-icon mr-2"></span>
+        <Button>
           Start New Project
         </Button>
-        <Button variant="outline" className="border-gruvbox-blue text-gruvbox-blue hover:bg-gruvbox-blue/10 font-gruvbox">
-          <span className="nerd-icon mr-2"></span>
+        <Button variant="outline">
           Browse Projects
         </Button>
       </CardContent>

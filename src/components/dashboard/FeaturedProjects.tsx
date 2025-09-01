@@ -38,51 +38,49 @@ const projects: Project[] = [
 
 const getStatusColor = (status: Project['status']) => {
   switch (status) {
-    case 'active': return 'bg-gruvbox-green text-gruvbox-bg0';
-    case 'in-progress': return 'bg-gruvbox-blue text-gruvbox-fg0';
-    case 'attention': return 'bg-gruvbox-yellow text-gruvbox-bg0';
+    case 'active': return 'bg-green-500 text-white';
+    case 'in-progress': return 'bg-blue-500 text-white';
+    case 'attention': return 'bg-yellow-500 text-black';
   }
 };
 
 const getStatusIcon = (status: Project['status']) => {
   switch (status) {
-    case 'active': return '';
-    case 'in-progress': return '';
-    case 'attention': return '';
+    case 'active': return '✓';
+    case 'in-progress': return '⏳';
+    case 'attention': return '⚠';
   }
 };
 
 export const FeaturedProjects: React.FC = () => {
   return (
-    <Card className="gruvbox-card">
-      <CardHeader className="border-b border-gruvbox-bg2">
-        <CardTitle className="gruvbox-heading flex items-center text-xl">
-          <span className="nerd-icon mr-3"></span>
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center text-xl">
           Featured Projects
         </CardTitle>
-        <p className="gruvbox-muted text-sm">Popular in the community</p>
+        <p className="text-sm text-muted-foreground">Popular in the community</p>
       </CardHeader>
       <CardContent className="p-6">
         <div className="space-y-4">
           {projects.map((project) => (
-            <div key={project.name} className="p-4 bg-gruvbox-bg0 rounded-lg border border-gruvbox-bg2 hover:border-gruvbox-orange/50 transition-colors">
+            <div key={project.name} className="p-4 bg-muted/50 rounded-lg border hover:border-primary/50 transition-colors">
               <div className="flex justify-between items-start mb-2">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="gruvbox-heading text-base">{project.name}</h3>
-                    <Badge className={`${getStatusColor(project.status)} text-xs font-gruvbox`}>
-                      <span className="nerd-icon mr-1">{getStatusIcon(project.status)}</span>
+                    <h3 className="font-semibold text-base">{project.name}</h3>
+                    <Badge className={`${getStatusColor(project.status)} text-xs`}>
+                      <span className="mr-1">{getStatusIcon(project.status)}</span>
                       {project.status}
                     </Badge>
                   </div>
-                  <p className="gruvbox-text text-sm mb-2">{project.description}</p>
-                  <p className="gruvbox-muted text-xs">
-                    <span className="nerd-icon mr-1"></span>
+                  <p className="text-sm mb-2">{project.description}</p>
+                  <p className="text-xs text-muted-foreground">
                     by {project.author} • {project.views} views
                   </p>
                 </div>
-                <Button size="sm" variant="ghost" className="text-gruvbox-orange hover:bg-gruvbox-orange/10">
-                  <span className="nerd-icon"></span>
+                <Button size="sm" variant="ghost">
+                  ⋯
                 </Button>
               </div>
             </div>
