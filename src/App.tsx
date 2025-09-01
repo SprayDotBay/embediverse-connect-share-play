@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { BleProvider } from "@/hooks/ble/BleContext";
@@ -27,29 +27,27 @@ const App = () => (
         <BleProvider>
           <Toaster />
           <Sonner />
-          <BrowserRouter>
-            <SidebarProvider>
-              <div className="min-h-screen flex w-full">
-                <AppSidebar />
-                <main className="flex-1">
-                  <div className="flex items-center p-4 border-b">
-                    <SidebarTrigger />
-                  </div>
-                  <Routes>
-                    <Route path="/" element={<Dashboard />} />
-                    <Route path="/devices" element={<Devices />} />
-                    <Route path="/projects" element={<Projects />} />
-                    <Route path="/editor" element={<CodeEditor />} />
-                    <Route path="/data" element={<DataViz />} />
-                    <Route path="/plants" element={<PlantMonitor />} />
-                    <Route path="/wifi" element={<WifiManager />} />
-                    <Route path="/community" element={<Community />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </main>
-              </div>
-            </SidebarProvider>
-          </BrowserRouter>
+          <SidebarProvider>
+            <div className="min-h-screen flex w-full">
+              <AppSidebar />
+              <main className="flex-1">
+                <div className="flex items-center p-4 border-b">
+                  <SidebarTrigger />
+                </div>
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/devices" element={<Devices />} />
+                  <Route path="/projects" element={<Projects />} />
+                  <Route path="/editor" element={<CodeEditor />} />
+                  <Route path="/data" element={<DataViz />} />
+                  <Route path="/plants" element={<PlantMonitor />} />
+                  <Route path="/wifi" element={<WifiManager />} />
+                  <Route path="/community" element={<Community />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+            </div>
+          </SidebarProvider>
         </BleProvider>
       </TooltipProvider>
     </ThemeProvider>
