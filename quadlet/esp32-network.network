@@ -1,0 +1,9 @@
+[Unit]
+Description=ESP32 IoT Platform Network
+
+[Network]
+NetworkName=esp32-network
+Driver=bridge
+
+[Install]
+WantedBy=multi-user.target default.target

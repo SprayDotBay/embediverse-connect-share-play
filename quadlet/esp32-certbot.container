@@ -1,0 +1,20 @@
+[Unit]
+Description=ESP32 Certbot Container for SSL certificates
+After=network.target
+
+[Container]
+Image=docker.io/certbot/certbot:latest
+ContainerName=esp32-certbot
+Volume=%h/esp32-iot-platform/podman/ssl:/etc/letsencrypt:Z
+Volume=%h/esp32-iot-platform/podman/ssl/www:/var/www/certbot:Z
+Environment=EMAIL=admin@%i
+Environment=DOMAIN=%i
+Network=esp32-network.network
+Exec=sh -c 'if [ ! -f /etc/letsencrypt/live/${DOMAIN}/fullchain.pem ]; then certbot certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}; fi; trap exit TERM; while :; do certbot renew --webroot --webroot-path=/var/www/certbot; sleep 12h & wait ${!}; done'
+
+[Service]
+Restart=always
+TimeoutStopSec=70
+
+[Install]
+WantedBy=multi-user.target default.target
