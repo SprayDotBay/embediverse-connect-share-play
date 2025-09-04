@@ -45,6 +45,7 @@
     "@radix-ui/react-tooltip": "^1.1.4",
     "@supabase/supabase-js": "^2.49.4",
     "@tanstack/react-query": "^5.56.2",
+    "@types/lodash-es": "^4.17.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.0",
@@ -52,6 +53,7 @@
     "embla-carousel-react": "^8.3.0",
     "esp-web-tools": "^9.4.3",
     "input-otp": "^1.2.4",
+    "lodash-es": "^4.17.21",
     "lucide-react": "^0.462.0",
     "monaco-editor": "^0.52.2",
     "mqtt": "^5.13.1",
@@ -67,7 +69,8 @@
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.3",
-    "zod": "^3.23.8"
+    "zod": "^3.23.8",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
