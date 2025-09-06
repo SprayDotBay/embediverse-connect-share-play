@@ -152,7 +152,7 @@ export const LiveDeviceStatus: React.FC<LiveDeviceStatusProps> = ({
             <div className="flex items-center gap-2">
               <Signal className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium">Signal:</span>
-              <span>{device.data.signalStrength}%</span>
+              <span>{String(device.data.signalStrength)}%</span>
             </div>
           )}
 
@@ -161,7 +161,7 @@ export const LiveDeviceStatus: React.FC<LiveDeviceStatusProps> = ({
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium">Uptime:</span>
-              <span>{formatUptime(device.data.uptime as number)}</span>
+              <span>{formatUptime(Number(device.data.uptime))}</span>
             </div>
           )}
 
