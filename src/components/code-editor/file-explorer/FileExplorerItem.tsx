@@ -14,10 +14,6 @@ interface FileExplorerItemProps {
   onToggleFolder: (folder: FileItem) => void;
 }
 
-/**
- * Component that renders a single file or folder item in the explorer
- * Supports context menu operations and integrates with version history
- */
 export const FileExplorerItem: React.FC<FileExplorerItemProps> = ({ 
   item, 
   onFileSelect, 

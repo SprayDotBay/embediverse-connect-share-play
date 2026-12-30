@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -53,7 +54,7 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',  // Fix: Changed from sidebar-background to DEFAULT
+					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
 					primary: 'hsl(var(--sidebar-primary))',
 					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
@@ -62,22 +63,48 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Custom colors for Embediverse
+				// Gruvbox color palette
+				gruvbox: {
+					bg0: '#282828',
+					bg1: '#3c3836',
+					bg2: '#504945',
+					bg3: '#665c54',
+					fg0: '#fbf1c7',
+					fg1: '#ebdbb2',
+					fg2: '#d5c4a1',
+					fg3: '#bdae93',
+					red: '#cc241d',
+					green: '#98971a',
+					yellow: '#d79921',
+					blue: '#458588',
+					purple: '#b16286',
+					aqua: '#689d6a',
+					orange: '#d65d0e',
+					gray: '#928374',
+				},
+				// Legacy colors for compatibility
 				'blue-deep': '#172554',
 				'blue-medium': '#1e40af',
 				'teal': '#0d9488',
 				'green-success': '#10b981',
 				'orange-warning': '#f59e0b',
 				'red-error': '#ef4444',
-				// New orangey developer-friendly colors
 				'orange-deep': '#7D3C03',
 				'orange-medium': '#F97316',
 				'orange-light': '#FFEDD5',
-				'syntax-keyword': '#F97316', // Orange for keywords
-				'syntax-string': '#84CC16', // Green for strings
-				'syntax-comment': '#78716C', // Gray for comments
-				'syntax-function': '#38BDF8', // Blue for functions
-				'syntax-number': '#FB7185', // Pink for numbers
+				'syntax-keyword': '#F97316',
+				'syntax-string': '#84CC16',
+				'syntax-comment': '#78716C',
+				'syntax-function': '#38BDF8',
+				'syntax-number': '#FB7185',
+				// Chart colors
+				chart: {
+					'1': 'hsl(var(--chart-1))',
+					'2': 'hsl(var(--chart-2))',
+					'3': 'hsl(var(--chart-3))',
+					'4': 'hsl(var(--chart-4))',
+					'5': 'hsl(var(--chart-5))',
+				}
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -128,7 +155,8 @@ export default {
 			},
 			fontFamily: {
 				sans: ['Inter', 'sans-serif'],
-				mono: ['Fira Code', 'JetBrains Mono', 'monospace'],
+				mono: ['MesloLGLDZ Nerd Font', 'Fira Code', 'JetBrains Mono', 'monospace'],
+				gruvbox: ['MesloLGLDZ Nerd Font', 'Consolas', 'monospace'],
 			},
 			backgroundImage: {
 				'circuit-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",

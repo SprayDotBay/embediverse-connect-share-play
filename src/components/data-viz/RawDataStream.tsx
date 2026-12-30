@@ -29,9 +29,9 @@ export const RawDataStream: React.FC<RawDataStreamProps> = ({ data }) => {
           {data.slice(-10).map((entry, index) => (
             <div key={index} className="mb-1">
               <span className="text-muted-foreground">[{entry.time}]</span> Temperature: 
-              <span className="text-blue-medium">{entry.temperature.toFixed(2)}°C</span>, Humidity: 
-              <span className="text-teal">{entry.humidity.toFixed(2)}%</span>, Pressure: 
-              <span className="text-orange-warning">{entry.pressure.toFixed(2)}hPa</span>
+              <span className="text-chart-1">{entry.temperature.toFixed(2)}°C</span>, Humidity: 
+              <span className="text-chart-2">{entry.humidity.toFixed(2)}%</span>, Pressure: 
+              <span className="text-chart-3">{entry.pressure.toFixed(2)}hPa</span>
             </div>
           ))}
         </div>

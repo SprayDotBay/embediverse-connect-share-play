@@ -1,0 +1,30 @@
+[Unit]
+Description=ESP32 IoT Platform Container
+After=network.target esp32-certbot.service
+Requires=esp32-certbot.service
+
+[Container]
+Image=localhost/esp32-iot-platform:latest
+ContainerName=esp32-iot-platform
+PublishPort=8080:8080
+PublishPort=8443:8443
+Volume=%h/esp32-iot-platform/podman/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,Z
+Volume=%h/esp32-iot-platform/podman/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro,Z
+Volume=%h/esp32-iot-platform/podman/ssl:/etc/nginx/ssl:ro,Z
+Volume=%h/esp32-iot-platform/logs:/var/log/nginx:Z
+Environment=NODE_ENV=production
+Environment=DOMAIN=%i
+Environment=EMAIL=admin@%i
+Network=esp32-network.network
+HealthCmd=curl -f http://localhost:8080/health
+HealthInterval=30s
+HealthRetries=3
+HealthStartPeriod=40s
+HealthTimeout=10s
+
+[Service]
+Restart=always
+TimeoutStopSec=70
+
+[Install]
+WantedBy=multi-user.target default.target

@@ -76,26 +76,30 @@ export const useSerialMonitor = () => {
     });
   };
 
-  // Poll for serial data
+  // Poll for serial data with proper cleanup
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | null = null;
     
-    if (serialHooks.isConnected) {
+    if (serialHooks.isConnected && serialHooks.readData) {
       interval = setInterval(async () => {
-        const data = await serialHooks.readData();
-        if (data) {
-          setSerialMessages(prev => [
-            ...prev,
-            { type: 'received', content: data, timestamp: new Date() }
-          ]);
+        try {
+          const data = await serialHooks.readData();
+          if (data && data.trim()) {
+            setSerialMessages(prev => [
+              ...prev.slice(-99), // Keep only last 100 messages
+              { type: 'received', content: data, timestamp: new Date() }
+            ]);
+          }
+        } catch (error) {
+          console.error('Error reading serial data:', error);
         }
-      }, 100);
+      }, 250); // Reduced frequency to prevent spam
     }
     
     return () => {
       if (interval) clearInterval(interval);
     };
-  }, [serialHooks.isConnected, serialHooks.readData]);
+  }, [serialHooks.isConnected]);
 
   return {
     serialMessages,

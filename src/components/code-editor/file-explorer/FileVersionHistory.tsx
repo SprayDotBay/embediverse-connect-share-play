@@ -18,10 +18,6 @@ interface FileVersionHistoryProps {
   onClose: () => void;
 }
 
-/**
- * Component to display and manage version history for a file
- * Allows users to view, restore, and export previous versions
- */
 export const FileVersionHistory: React.FC<FileVersionHistoryProps> = ({
   filePath,
   isOpen,

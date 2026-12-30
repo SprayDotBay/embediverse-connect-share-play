@@ -9,10 +9,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
-import { openFileDialog, openDirectoryDialog } from "@/utils/fileOperations";
 
 export const CodeEditorHeader: React.FC = () => {
-  const { handleSave, handleCreateEsp32Project } = useCodeEditor();
+  const { handleSave, handleCreateEsp32Project, handleUpload } = useCodeEditor();
+  
+  const handleUploadClick = () => {
+    if (handleUpload) {
+      handleUpload(true); // Assume connected for header action
+    }
+  };
   
   return (
     <div className="flex justify-between items-center">
@@ -43,7 +48,7 @@ export const CodeEditorHeader: React.FC = () => {
           Open Project
         </Button>
         
-        <Button variant="outline">
+        <Button variant="outline" onClick={handleUploadClick}>
           <Upload className="mr-2 h-4 w-4" />
           Upload to Device
         </Button>

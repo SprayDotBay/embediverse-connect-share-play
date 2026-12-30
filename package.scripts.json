@@ -1,0 +1,15 @@
+
+{
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:accessibility": "playwright test tests/accessibility.spec.ts",
+    "test:performance": "playwright test tests/performance.spec.ts",
+    "test:security": "playwright test tests/security.spec.ts",
+    "test:devices": "playwright test tests/device-connection.spec.ts",
+    "lighthouse": "lhci autorun",
+    "lighthouse:local": "lighthouse http://localhost:8080 --output html --output-path ./lighthouse-report.html",
+    "test:install": "playwright install"
+  }
+}

@@ -37,10 +37,10 @@ export const historicalData = [
 
 // Sensor status data for dashboard cards
 export const sensorStatusData = [
-  { id: 1, name: "Temperature", value: 23.5, unit: "°C", status: "normal", min: 10, max: 35 },
-  { id: 2, name: "Humidity", value: 45.2, unit: "%", status: "normal", min: 30, max: 80 },
-  { id: 3, name: "Pressure", value: 1013.5, unit: "hPa", status: "normal", min: 990, max: 1030 },
-  { id: 4, name: "Light", value: 650, unit: "lux", status: "high", min: 0, max: 500 },
-  { id: 5, name: "CO2", value: 412, unit: "ppm", status: "normal", min: 300, max: 1200 },
-  { id: 6, name: "Battery", value: 72, unit: "%", status: "normal", min: 20, max: 100 },
+  { id: 1, name: "Temperature", value: 23.5, unit: "°C", status: "normal" as const, min: 10, max: 35 },
+  { id: 2, name: "Humidity", value: 45.2, unit: "%", status: "normal" as const, min: 30, max: 80 },
+  { id: 3, name: "Pressure", value: 1013.5, unit: "hPa", status: "normal" as const, min: 990, max: 1030 },
+  { id: 4, name: "Light", value: 650, unit: "lux", status: "high" as const, min: 0, max: 500 },
+  { id: 5, name: "CO2", value: 412, unit: "ppm", status: "normal" as const, min: 300, max: 1200 },
+  { id: 6, name: "Battery", value: 72, unit: "%", status: "normal" as const, min: 20, max: 100 },
 ];
