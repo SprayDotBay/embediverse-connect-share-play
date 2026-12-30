@@ -3,28 +3,11 @@ import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DeviceList } from "./DeviceList";
 import { EmptyState } from "./EmptyState";
+import { Device } from "@/hooks/useDeviceData";
 
 interface DeviceTabsProps {
-  connectedDevices: Array<{
-    id: number;
-    name: string;
-    type: string;
-    status: string;
-    lastSeen: string;
-    ipAddress: string;
-    batteryLevel: number;
-    firmwareVersion: string;
-  }>;
-  availableDevices: Array<{
-    id: number;
-    name: string;
-    type: string;
-    status: string;
-    lastSeen: string;
-    ipAddress: string;
-    batteryLevel: number;
-    firmwareVersion: string;
-  }>;
+  connectedDevices: Device[];
+  availableDevices: Device[];
 }
 
 export const DeviceTabs = ({ connectedDevices, availableDevices }: DeviceTabsProps) => {

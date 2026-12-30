@@ -3,18 +3,10 @@ import React from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Settings } from "lucide-react";
+import { Device } from "@/hooks/useDeviceData";
 
 interface DeviceCardProps {
-  device: {
-    id: number;
-    name: string;
-    type: string;
-    status: string;
-    lastSeen: string;
-    ipAddress: string;
-    batteryLevel: number;
-    firmwareVersion: string;
-  };
+  device: Device;
   connected: boolean;
 }
 

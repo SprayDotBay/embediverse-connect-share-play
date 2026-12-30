@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  esp32-iot-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: esp32-iot-platform
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/ssl:/etc/nginx/ssl:ro
+      - ./logs:/var/log/nginx
+    environment:
+      - NODE_ENV=production
+      - DOMAIN=${DOMAIN:-localhost}
+      - EMAIL=${EMAIL:-admin@localhost}
+    networks:
+      - esp32-network
+    depends_on:
+      - certbot
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.esp32-iot.rule=Host(\`${DOMAIN}\`)"
+      - "traefik.http.routers.esp32-iot.tls=true"
+      - "traefik.http.routers.esp32-iot.tls.certresolver=letsencrypt"
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: esp32-certbot
+    volumes:
+      - ./docker/ssl:/etc/letsencrypt
+      - ./docker/ssl/www:/var/www/certbot
+    environment:
+      - EMAIL=${EMAIL:-admin@localhost}
+      - DOMAIN=${DOMAIN:-localhost}
+    command: |
+      sh -c '
+        if [ ! -f /etc/letsencrypt/live/${DOMAIN}/fullchain.pem ]; then
+          certbot certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}
+        fi
+        trap exit TERM
+        while :; do
+          certbot renew --webroot --webroot-path=/var/www/certbot
+          sleep 12h & wait $${!}
+        done
+      '
+    networks:
+      - esp32-network
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: esp32-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_SCHEDULE=0 2 * * *
+      - WATCHTOWER_NOTIFICATIONS=email
+      - WATCHTOWER_NOTIFICATION_EMAIL_FROM=${EMAIL:-admin@localhost}
+      - WATCHTOWER_NOTIFICATION_EMAIL_TO=${EMAIL:-admin@localhost}
+    networks:
+      - esp32-network
+
+networks:
+  esp32-network:
+    driver: bridge
+
+volumes:
+  ssl-certs:
+  logs:
