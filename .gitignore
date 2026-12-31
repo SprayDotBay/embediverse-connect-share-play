@@ -27,3 +27,8 @@ dist-ssr
 test-results
 playwright-report
 .lighthouseci
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
