@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",
-    "@hookform/resolvers": "^3.9.0",
+    "@hookform/resolvers": "^3.10.0",
     "@lhci/cli": "^0.18.0",
     "@monaco-editor/react": "^4.7.0",
     "@playwright/test": "^1.66.1",
